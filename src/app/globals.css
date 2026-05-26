@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Prime Property brand palette (per AC-1.1) */
+  --color-brand-black: #1a1a1a;
+  --color-brand-gold: #c9a961;
+  --color-brand-gold-light: #d4b87a;
+  --color-brand-gold-dark: #a8893f;
+  --color-brand-red: #b33a3a;
+  --color-brand-white: #ffffff;
+  --color-brand-gray: #f5f5f5;
+
+  /* Status badge colors (per AC-7.1) */
+  --color-badge-in-stock: #86efac; /* hijau muda */
+  --color-badge-sold-out: #b33a3a; /* brand red */
+  --color-badge-siap-huni: #c9a961; /* brand gold */
+  --color-badge-siap-kosong: #c4b5fd; /* ungu muda */
+  --color-badge-siap-renovasi: #fdba74; /* oranye muda */
+
+  /* Font */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  :root {
+    --background: var(--color-brand-white);
+    --foreground: var(--color-brand-black);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-gold);
+    color: var(--color-brand-black);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-brand-gold);
+    outline-offset: 2px;
+  }
+}
